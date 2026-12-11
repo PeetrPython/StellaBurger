@@ -14,6 +14,10 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter'
     // Компонент запуска JUnit Platform; версию определяет BOM
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    // Отправка HTTP-запросов и проверка ответов API
+    testImplementation 'io.rest-assured:rest-assured:6.3.0'
+    testImplementation platform('com.fasterxml.jackson:jackson-bom:2.21.9')
+    testImplementation 'com.fasterxml.jackson.core:jackson-databind'
 }
 
 test {
