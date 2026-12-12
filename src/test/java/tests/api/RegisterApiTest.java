@@ -14,7 +14,7 @@ import java.util.UUID;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
 
-public class AuthApiTest {
+public class RegisterApiTest {
 
     private static final String BASE_URI = "https://stellarburgers.education-services.ru";
 
