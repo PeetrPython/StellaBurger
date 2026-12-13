@@ -30,6 +30,13 @@ pipeline {
             // Сохраняем HTML-отчёт Gradle для скачивания
             archiveArtifacts artifacts: 'build/reports/tests/test/**',
                              allowEmptyArchive: true
+
+            // Создаём отчёт из результатов Allure даже при падении тестов
+            allure(
+                commandline: 'allure3',
+                results: [[path: 'build/allure-results']],
+                reportBuildPolicy: 'ALWAYS'
+            )
         }
     }
 }

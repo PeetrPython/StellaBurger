@@ -18,6 +18,12 @@ dependencies {
     testImplementation 'io.rest-assured:rest-assured:6.3.0'
     testImplementation platform('com.fasterxml.jackson:jackson-bom:2.21.9')
     testImplementation 'com.fasterxml.jackson.core:jackson-databind'
+
+
+// Согласованные версии компонентов Allure
+    testImplementation platform('io.qameta.allure:allure-bom:3.0.0')
+// Интеграция Allure с JUnit Jupiter
+    testImplementation 'io.qameta.allure:allure-jupiter'
 }
 
 test {
