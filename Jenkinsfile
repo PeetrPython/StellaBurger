@@ -20,12 +20,20 @@ pipeline {
                 sh './gradlew test --no-daemon'
             }
         }
+        stage('Run UI tests') {
+            environment {
+                BROWSER_REMOTE_URL = 'http://host.docker.internal:4444/wd/hub'
+            }
+            steps {
+                sh './gradlew uiTest --no-daemon'
+            }
+        }
     }
 
     post {
         always {
             // Публикуем результаты, даже если тесты упали
-            junit 'build/test-results/test/TEST-*.xml'
+            junit 'build/test-results/test/TEST-*.xml, build/test-results/uiTest/TEST-*.xml'
 
             // Сохраняем HTML-отчёт Gradle для скачивания
             archiveArtifacts artifacts: 'build/reports/tests/test/**',
