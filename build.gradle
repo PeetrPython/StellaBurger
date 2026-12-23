@@ -31,6 +31,15 @@ dependencies {
 
 test {
     useJUnitPlatform()
+    exclude 'tests/web/**'
+}
+    tasks.register('uiTest', Test) {
+        // Используем уже скомпилированные тесты и их зависимости
+        testClassesDirs = sourceSets.test.output.classesDirs
+        classpath = sourceSets.test.runtimeClasspath
+
+        useJUnitPlatform()
+        include 'tests/web/**'
 }
 
 java {

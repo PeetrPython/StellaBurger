@@ -13,6 +13,7 @@ import java.util.Map;
 
 import static com.codeborne.selenide.Selenide.closeWebDriver;
 import static com.codeborne.selenide.Selenide.open;
+import com.codeborne.selenide.Configuration;
 
 public class LoginPagesTest {
 
@@ -22,6 +23,7 @@ public class LoginPagesTest {
 
     @BeforeEach
     void openStellaBurger() {
+        Configuration.remote = System.getenv("BROWSER_REMOTE_URL");
         open(BASE_URI);
     }
 
