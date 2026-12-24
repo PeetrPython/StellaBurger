@@ -1,5 +1,6 @@
 package tests.web.test;
 
+import io.qameta.allure.Allure;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -24,7 +25,8 @@ public class LoginPagesTest {
     @BeforeEach
     void openStellaBurger() {
         Configuration.remote = System.getenv("BROWSER_REMOTE_URL");
-        Configuration.browser = System.getenv().getOrDefault("UI_BROWSER", "firefox");
+        Configuration.browser = System.getenv().getOrDefault("UI_BROWSER", "chrome");
+        Allure.parameter("browser", Configuration.browser);
         open(BASE_URI);
     }
 
