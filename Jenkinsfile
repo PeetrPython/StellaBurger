@@ -14,10 +14,26 @@ pipeline {
             }
         }
 
+        stage('Clean Allure results') {
+            steps {
+                // Пути считаются от корня рабочей папки Jenkins.
+                // dir выбирает каталог, а deleteDir удаляет его вместе с содержимым.
+                dir('build/allure-results') {
+                    deleteDir() // API
+                }
+                dir('ui-chrome/build/allure-results') {
+                    deleteDir() // Chrome
+                }
+                dir('ui-firefox/build/allure-results') {
+                    deleteDir() // Firefox
+                }
+            }
+        }
+
         stage('Run tests') {
             steps {
                 // Запускаем все тесты через Gradle Wrapper
-                sh './gradlew test --no-daemon'
+                sh './gradlew test --no-daemon --rerun-tasks'
             }
         }
         stage('Run UI tests') {
@@ -32,7 +48,7 @@ pipeline {
                     steps {
                     dir('ui-chrome') {
                         checkout scm
-                        sh './gradlew uiTest --no-daemon'
+                        sh './gradlew uiTest --no-daemon --rerun-tasks'
                         }
                     }
                 }
@@ -43,7 +59,7 @@ pipeline {
                  steps {
                     dir('ui-firefox') {
                         checkout scm
-                        sh './gradlew uiTest --no-daemon'
+                        sh './gradlew uiTest --no-daemon --rerun-tasks'
                         }
                     }
                 }
