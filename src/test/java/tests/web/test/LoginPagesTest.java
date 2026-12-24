@@ -24,6 +24,7 @@ public class LoginPagesTest {
     @BeforeEach
     void openStellaBurger() {
         Configuration.remote = System.getenv("BROWSER_REMOTE_URL");
+        Configuration.browser = System.getenv().getOrDefault("UI_BROWSER", "firefox");
         open(BASE_URI);
     }
 

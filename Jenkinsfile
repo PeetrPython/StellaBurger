@@ -24,8 +24,29 @@ pipeline {
             environment {
                 BROWSER_REMOTE_URL = 'http://host.docker.internal:4444/wd/hub'
             }
-            steps {
-                sh './gradlew uiTest --no-daemon'
+            parallel {
+                stage('Chrome') {
+                    environment {
+                        UI_BROWSER = 'chrome'
+                    }
+                    steps {
+                    dir('ui-chrome') {
+                        checkout scm
+                        sh './gradlew uiTest --no-daemon'
+                        }
+                    }
+                }
+                 stage('Firefox') {
+                    environment {
+                        UI_BROWSER = 'firefox'
+                    }
+                 steps {
+                    dir('ui-firefox') {
+                        checkout scm
+                        sh './gradlew uiTest --no-daemon'
+                        }
+                    }
+                }
             }
         }
     }
@@ -33,7 +54,10 @@ pipeline {
     post {
         always {
             // Публикуем результаты, даже если тесты упали
-            junit 'build/test-results/test/TEST-*.xml, build/test-results/uiTest/TEST-*.xml'
+            junit testResults:
+            'build/test-results/test/TEST-*.xml,' +
+            'ui-chrome/build/test-results/uiTest/TEST-*.xml,' +
+            'ui-firefox/build/test-results/uiTest/TEST-*.xml'
 
             // Сохраняем HTML-отчёт Gradle для скачивания
             archiveArtifacts artifacts: 'build/reports/tests/test/**',
@@ -42,7 +66,11 @@ pipeline {
             // Создаём отчёт из результатов Allure даже при падении тестов
             allure(
                 commandline: 'allure3',
-                results: [[path: 'build/allure-results']],
+                results: [
+                    [path: 'build/allure-results'],
+                    [path: 'ui-chrome/build/allure-results'],
+                    [path: 'ui-firefox/build/allure-results'],
+                    ],
                 reportBuildPolicy: 'ALWAYS'
             )
         }
