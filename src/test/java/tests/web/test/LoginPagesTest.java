@@ -47,5 +47,18 @@ public class LoginPagesTest extends BaseUiTest {
         mainPage.shouldBeOpenedHomePage();
     }
 
+    @Test
+    @DisplayName("Появление ошибки при вводе короткого пароля")
+    void showErrorForShortPassword() {
+        Map<String, String> accountData = accounts.createAccountData();
+
+        MainPage mainPage = new MainPage();
+        LoginPage loginPage = mainPage.goToLogin();
+        loginPage.shouldBeOpened();
+        loginPage.setLogin(accountData.get("email"), "test");
+        loginPage.clickSubmitButtonLogin();
+        loginPage.showErrorPassword();
+    }
+
 
 }
