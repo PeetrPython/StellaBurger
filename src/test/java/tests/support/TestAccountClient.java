@@ -28,6 +28,18 @@ public class TestAccountClient extends BaseApiTest {
                 .post("/api/auth/register");
     }
 
+    public Response loginUser(Map<String, String> accountData) {
+        Map<String, String> credentials = Map.of(
+                "email", accountData.get("email"),
+                "password", accountData.get("password")
+        );
+        return apiRequest()
+                .contentType("application/json")
+                .body(credentials)
+                .when()
+                .post("/api/auth/login");
+    }
+
     public void deleteUser(String accessToken) {
         apiRequest().header("Authorization", accessToken)
                 .when()
