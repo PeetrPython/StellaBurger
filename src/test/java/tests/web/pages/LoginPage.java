@@ -14,6 +14,7 @@ public class LoginPage {
     private final SelenideElement passwordInput = $("input[name='Пароль']");
     private final SelenideElement submitButton = $(byText("Войти"));
     private final SelenideElement registerButton = $(byText("Зарегистрироваться"));
+    private final SelenideElement errorPassword = $(byText("Некорректный пароль"));
 
 
     public void shouldBeOpened() {
@@ -34,5 +35,9 @@ public class LoginPage {
     public RegistrationPage goToRegistration() {
         registerButton.click();
         return new RegistrationPage();
+    }
+
+    public void showErrorPassword() {
+        errorPassword.shouldBe(visible);
     }
 }
